@@ -1,11 +1,7 @@
-# API Documentation
-
-Category Operations
+**Category Operations**
 ---------------
 
 ### **Fetch all categories**
-
- Returns all categories as json data
 
 #### `GET` /category/getAll
 
@@ -14,12 +10,10 @@ Category Operations
 * **Code:** 200
 
 ```json
-[ { "categoryId": 1, "categoryName": "Tablet" } ]
+[ { "categoryId": 1, "categoryName": "Tablet" }, { "categoryId": 2, "categoryName": "Kapsül" }]
 ```
 
 **Error Response :**
-
-* **Code:** 404 NOT FOUND
 
 ```json
 {
@@ -44,12 +38,10 @@ Category Operations
 * **Code:** 201
 
 ```json
-{ "categoryId": 37, "categoryName": "Spray" }
+{ "categoryId": 3, "categoryName": "Spray" }
 ```
 
 **Error Response :** <br />
-When the category to be add is already exist:
-
 ```json
 {
     "httpStatus": "CONFLICT",
@@ -58,7 +50,6 @@ When the category to be add is already exist:
     "zonedDateTime": "2022-03-18T17:43:47.7887142+03:00"
 }
 ```
-
 When categoryName is blank.
 
 ```json
@@ -221,7 +212,7 @@ when parameter is blank
 ### **Add new medicine**
 
 #### `POST` /medicine/add
-When the medicine is added, it is added to stock with 0 quantity as well.
+When the medicine is added, it is adds to stock with 0 quantity as well.
 * **Post Body:** 
 ```json
 {
@@ -257,7 +248,7 @@ When the medicine is added, it is added to stock with 0 quantity as well.
     "zonedDateTime": "2022-03-18T18:35:34.1126033+03:00"
 }
 ```
-There are too many "BAD_REQUEST" errors about Medicines. For example: barcodeNum must not contain letters, length must be between 12 and 13 and must not be blank. There are many rules for other values as well.
+There are too many "BAD_REQUEST" errors about medicines. For example: barcodeNum must not contain letters, length must be between 12 and 13 and must not be blank. There are many rules for other values as well.
 ```json
 {
     "httpStatus": "BAD_REQUEST",
@@ -273,7 +264,7 @@ There are too many "BAD_REQUEST" errors about Medicines. For example: barcodeNum
 
 #### `PUT` /medicine/update
 
-* **Post Body:** 
+* **Put Body:** 
 ```json
 {
     "barcodeNum": "1234567891011",
@@ -324,7 +315,7 @@ Prescription Operations
 ---------------
 <br />
 
-### **Fetch person information from prescription
+### **Fetch person information from prescription**
 
 #### `GET` /prescription/getByPrescriptionNum
 
@@ -418,7 +409,7 @@ Sets the prescription as "Sold" and decrease stock quantity prescription medicin
 
 <br />
 
-**Prescription Operations**
+**Stock Operations**
 ---------------
 
 
